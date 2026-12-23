@@ -1,0 +1,537 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Little Surprise for You ♡</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap');
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --pink: #e9a6b9;
+  --cream: #f8eee9;
+  --wine: #3c1927;
+  --gold: #e7c69d;
+}
+
+body {
+  min-height: 100vh;
+  background:
+    radial-gradient(ellipse at top, #563044 0%, transparent 55%),
+    linear-gradient(145deg, #160e18, #281522, #160e18);
+  color: var(--cream);
+  font-family: 'DM Sans', sans-serif;
+  overflow-x: hidden;
+}
+
+.page {
+  display: none;
+  min-height: 100vh;
+  padding: 35px 20px;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  text-align: center;
+  animation: appear 0.8s ease;
+}
+
+.page.active {
+  display: flex;
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+h1, h2 {
+  font-family: 'Playfair Display', serif;
+  font-weight: 500;
+}
+
+h1 {
+  font-size: clamp(2.2rem, 7vw, 3.6rem);
+  color: #f5c4d1;
+  margin-bottom: 20px;
+}
+
+h2 {
+  font-size: clamp(1.8rem, 5vw, 2.5rem);
+  color: #f1bdcd;
+  margin-bottom: 22px;
+}
+
+p {
+  line-height: 1.85;
+  font-size: 1rem;
+}
+
+.subtitle {
+  color: #ddc4cb;
+  max-width: 470px;
+  margin: 0 auto 30px;
+}
+
+.eyebrow {
+  color: var(--gold);
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  font-size: 0.72rem;
+  margin-bottom: 22px;
+}
+
+button {
+  font-family: 'DM Sans', sans-serif;
+  cursor: pointer;
+  border: none;
+  transition: 0.3s ease;
+}
+
+.primary-btn {
+  background: linear-gradient(135deg, #eab3c3, #ce829c);
+  color: #351624;
+  padding: 14px 30px;
+  border-radius: 35px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  box-shadow: 0 5px 25px #d98da344;
+}
+
+.primary-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 30px #d98da366;
+}
+
+.button-row {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+
+.secondary-btn {
+  background: transparent;
+  color: #f1c7d2;
+  border: 1px solid #bd8096;
+  border-radius: 35px;
+  padding: 13px 30px;
+}
+
+.small-note {
+  font-size: 0.85rem;
+  color: #cbaeb9;
+  margin-top: 25px;
+}
+
+/* Welcome page */
+
+.welcome-heart {
+  font-size: 3rem;
+  margin-bottom: 25px;
+  animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+  50% { transform: translateY(-12px); }
+}
+
+/* Gift page */
+
+.gift-card {
+  max-width: 650px;
+  width: 100%;
+  padding: clamp(25px, 6vw, 45px);
+  border: 1px solid #b67e90;
+  border-radius: 20px;
+  background: #ffffff09;
+  box-shadow: 0 15px 60px #00000030;
+}
+
+.gift-card p {
+  color: #e9d5dc;
+  text-align: left;
+  margin-bottom: 15px;
+}
+
+.gift-card h2 {
+  text-align: center;
+}
+
+/* Shining heart */
+
+.heart-area {
+  margin: 35px 0 20px;
+}
+
+.big-heart {
+  background: transparent;
+  font-size: clamp(5rem, 18vw, 8rem);
+  color: #ff9dbd;
+  text-shadow:
+    0 0 12px #ff9dbd,
+    0 0 30px #ff6d9c,
+    0 0 60px #ff4f8c,
+    0 0 100px #e84b86;
+  animation: heartbeat 1.6s ease-in-out infinite;
+  filter: drop-shadow(0 0 15px #ff75a8);
+}
+
+@keyframes heartbeat {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.13); }
+}
+
+.big-heart:hover {
+  transform: scale(1.2);
+}
+
+/* Letter page */
+
+#letterPage {
+  align-items: stretch;
+  justify-content: flex-start;
+  padding: 55px 18px;
+}
+
+.letter {
+  width: 100%;
+  max-width: 760px;
+  margin: 0 auto;
+  background: #f9eee8;
+  color: #49313a;
+  border-radius: 18px;
+  padding: clamp(25px, 6vw, 55px);
+  text-align: left;
+  box-shadow: 0 15px 70px #00000055;
+}
+
+.letter h2 {
+  color: #86485e;
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.letter p {
+  font-size: 0.98rem;
+  line-height: 2;
+  margin-bottom: 20px;
+  white-space: normal;
+}
+
+.letter .signature {
+  text-align: center;
+  font-family: 'Playfair Display', serif;
+  font-size: 1.2rem;
+  color: #a45170;
+  margin-top: 30px;
+}
+
+.footer {
+  color: #d9a9ba;
+  margin-top: 28px;
+  font-size: 0.8rem;
+}
+
+@media (max-width: 500px) {
+  .page {
+    padding: 25px 16px;
+  }
+
+  .letter p {
+    font-size: 0.94rem;
+    line-height: 1.9;
+  }
+
+  .gift-card {
+    padding: 25px 20px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- PAGE 1: WELCOME -->
+
+<section class="page active" id="welcomePage">
+
+  <div class="welcome-heart">♡</div>
+
+  <div class="eyebrow">A little something for you</div>
+
+  <h1>I made something<br>special for you...</h1>
+
+  <p class="subtitle">
+    It's not much, but I hope this little surprise
+    brings a smile to your face. ♡
+  </p>
+
+  <button class="primary-btn" onclick="showPage('questionPage')">
+    Let's see what it is →
+  </button>
+
+  <p class="small-note">Made with a little extra love ♡</p>
+
+</section>
+
+
+<!-- PAGE 2: PLAYFUL QUESTION -->
+
+<section class="page" id="questionPage">
+
+  <div class="eyebrow">Before we continue...</div>
+
+  <h1>Do you want your surprise?</h1>
+
+  <p class="subtitle">
+    I worked on something just for you.
+    So, what do you say?
+  </p>
+
+  <div class="button-row">
+
+    <button class="primary-btn" onclick="showPage('giftPage')">
+      Yes, of course!
+    </button>
+
+    <button class="secondary-btn" onclick="noClick()">
+      No
+    </button>
+
+  </div>
+
+  <p class="small-note" id="noMessage">
+    Choose wisely. Hehe ♡
+  </p>
+
+</section>
+
+
+<!-- PAGE 3: GIFT NOTE -->
+
+<section class="page" id="giftPage">
+
+  <div class="gift-card">
+
+    <div class="eyebrow">A little gift from me</div>
+
+    <h2>Hello, Mr. Grown Man!</h2>
+
+    <p>Hope you like this little surprise!</p>
+
+    <p>
+      Well, I couldn't exactly get you a PS5 or stock
+      you up with your favourite gym supplements
+      (not yet, at least 😂), so I decided to create
+      something of my own.
+    </p>
+
+    <p>
+      I can't promise when, but those gifts are
+      definitely on my future to-do list. Until then,
+      I hope you'll accept this little creation of mine
+      as a small gift.
+    </p>
+
+  </div>
+
+  <div class="heart-area">
+
+    <p style="color:#e8bdcc; margin-bottom:18px;">
+      And there's something more for you...
+    </p>
+
+    <button
+      class="big-heart"
+      onclick="showPage('letterPage')"
+      aria-label="Open your letter">
+      ♥
+    </button>
+
+    <p class="small-note">
+      Tap the shining heart to open your letter ♡
+    </p>
+
+  </div>
+
+</section>
+
+
+<!-- PAGE 4: MAIN LETTER -->
+
+<section class="page" id="letterPage">
+
+  <article class="letter">
+
+    <div class="eyebrow" style="text-align:center; color:#a76b80;">
+      A letter from me to you
+    </div>
+
+    <h2>Hiii, crusheyy! ♡</h2>
+
+    <p>
+      Hope you're doing good, as always. Happyyy New Year!
+    </p>
+
+    <p>
+      I hope this new year brings you lots of opportunities
+      to grow and gives you all the happiness you deserve.
+      Well, a handsome guy like you should enjoy life instead
+      of constantly worrying about whether he deserves good
+      things. Man, you deserve all the happiness and love in
+      this world, and I hope you never forget that.
+    </p>
+
+    <p>
+      As your motivator, it's my duty to keep you motivated.
+      As you already know, I had a crush on you, and you
+      noticed my feelings. You might be thinking,
+      "Damn, she's crazy!" Well, a little bit. [Hehe]
+    </p>
+
+    <p>
+      I never thought my delusion would actually become
+      reality, and I hope all my other delusions come true too.
+      It's in your hands, btw.
+    </p>
+
+    <p>
+      In the beginning, I thought it was just a small crush,
+      but honestly, I can't ignore the feeling I get whenever
+      I see you. I feel peaceful and happy, and somehow,
+      I get to be my real self when I'm with you. Thank you
+      for healing a part of me that you didn't even break.
+    </p>
+
+    <p>
+      How can I not fall for a man like you? Just look at you!
+      Responsible, disciplined, soft-hearted (at least with me),
+      calm, and not to forget, handsome, cute, etc., etc.
+      Don't underestimate yourself, man!
+    </p>
+
+    <p>
+      I can do so much for a man like you. You might think
+      you don't deserve my love, but how dare you even say that?!
+      I've always had so much love within me. And the love I
+      couldn't continue expressing to my dad is something I
+      wish to share with you too.
+    </p>
+
+    <p>
+      I may not be your first love, but I'd love to be your
+      forever. I want you to be a part of my family — I mean,
+      OUR family. Let me also take care of your family, be
+      included in all those family gatherings, and become
+      a part of your cousin gang.
+    </p>
+
+    <p>
+      As this year begins, I just want to remind you that you
+      deserve all the happiness and love in this world.
+      And I promise you'll always have someone who genuinely
+      cares about you.
+    </p>
+
+    <p>
+      Stay healthy, and don't forget to love me, man.
+      It's your responsibility now! [Heheee]
+    </p>
+
+    <p>
+      I'll continue to annoy and torture you, and I know you
+      can handle me. You might get tired of me sometimes,
+      but I can give you space when you're exhausted and
+      entertain you when you're bored. [Hehe, you can't
+      escape this, babyyy!]
+    </p>
+
+    <p>
+      Well, if you're tired of reading this, don't worry.
+      You've finally reached the end of this letter!
+    </p>
+
+    <p>
+      Before ending, there's just one more thing I'd like
+      to say. I promise to always stand by your side.
+      And I'm sorry if I've ever made you feel pressured
+      to be with me. I just like you... no, I LOVE YOU.
+      Forever, to the moon and back.
+    </p>
+
+    <p>
+      And my only wish is that you say those three words
+      back to me someday, man. Just for my satisfaction.
+      [Hehe]
+    </p>
+
+    <p>
+      Okay, end of this letter!
+    </p>
+
+    <p>
+      Have a wonderful New Year ahead, my love.
+      Take careee! ♡
+    </p>
+
+    <div class="signature">
+      With love, always ♡
+    </div>
+
+  </article>
+
+  <p class="footer">
+    A little piece of my heart, just for you. ♡
+  </p>
+
+</section>
+
+
+<script>
+
+function showPage(pageId) {
+
+  const pages = document.querySelectorAll('.page');
+
+  pages.forEach(function(page) {
+    page.classList.remove('active');
+  });
+
+  const selectedPage = document.getElementById(pageId);
+
+  selectedPage.classList.add('active');
+
+  window.scrollTo({
+    top: 0,
+    behavior: 'smooth'
+  });
+
+}
+
+function noClick() {
+
+  const message = document.getElementById('noMessage');
+
+  message.textContent = "You can't say no, darling. 😂♡";
+
+}
+
+</script>
+
+</body>
+</html>
